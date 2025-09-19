@@ -1,0 +1,1476 @@
+import 'dart:async'; // Needed for Future.delayed
+
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart' show ChangeNotifierProvider, Provider;
+
+/// Defines the available languages for the application.
+enum AppLanguage { english, malayalam }
+
+/// A [ChangeNotifier] that manages the current language and provides localized strings.
+class LanguageProvider with ChangeNotifier {
+  AppLanguage _currentLanguage = AppLanguage.english;
+
+  AppLanguage get currentLanguage => _currentLanguage;
+
+  final Map<String, Map<String, String>> _localizedStrings = {
+    'en': {
+      'app_title': 'Krishi Saghi: AI for Kerala Farmers',
+      'home': 'Home',
+      'about': 'About',
+      'features': 'Features',
+      'schemes': 'Schemes',
+      'krishi_saghi': 'Krishi Saghi',
+      'contact': 'Contact',
+      'login': 'Login',
+      'page_not_found': 'Page not found',
+      'english_button': 'English',
+      'malayalam_button': 'Malayalam',
+
+      // About Page Content
+      'about_title': 'About Krishi Saghi: AI Revolutionizing Kerala Agriculture',
+      'about_page_description_1':
+          'Krishi Saghi is at the forefront of bringing AI and machine learning to the heart of Kerala\'s agriculture. We empower farmers with intelligent decision-making tools, bridging the gap between traditional practices and modern innovation.',
+      'about_page_description_2':
+          'Our platform, developed by a synergy of AI specialists, agricultural scientists, and local farmers, aims to foster resilient and profitable farming ecosystems tailored for Kerala\'s diverse crops and climate.',
+      'about_page_mission_title': 'Our AI-Driven Mission',
+      'about_page_mission_content':
+          'To democratize access to AI-powered agricultural intelligence, ensuring sustainable growth, increased yields, and enhanced livelihoods for every farmer in Kerala.',
+      'about_page_team_title': 'Our Dedicated AI & Agronomy Team',
+      'about_page_team_content':
+          'A passionate group of data scientists, agronomists, software engineers, and community outreach specialists committed to driving agricultural innovation in Kerala.',
+
+      // Home Page Content
+      'home_title': 'AI-Powered Smart Farming for Kerala',
+      'home_page_description_1':
+          'Krishi Saghi integrates advanced AI to provide personalized insights and tools for Kerala\'s unique agricultural landscape. Optimize your yields and embrace sustainable practices with cutting-edge technology.',
+      'home_page_description_2':
+          'From intelligent crop health monitoring to predictive analytics for local market trends, our platform supports every farmer. Join our community and revolutionize your farming journey.',
+      'home_page_updates_title': 'Real-time AI Insights & Weather',
+      'home_page_updates_content':
+          'Receive AI-driven precise weather forecasts, soil health analysis, and crop growth predictions tailored for specific regions in Kerala.',
+      'home_page_community_title': 'Connect with Kerala Farmers',
+      'home_page_community_content':
+          'Share knowledge, discuss AI farming techniques, and get expert advice within our vibrant community of farmers across Kerala.',
+      'home_page_prompt_title': 'Quick Tip!',
+      'home_page_prompt_message':
+          'Explore our AI features and discover how they can transform your farm\'s productivity!',
+      'home_page_prompt_dismiss_button': 'Got It!',
+
+      // Features Page Content
+      'features_title': 'Advanced AI Farming Features for Kerala',
+      'features_page_description_1':
+          'Unlock the potential of your farm with Krishi Saghi\'s comprehensive suite of AI-powered tools. Designed for the unique challenges and opportunities in Kerala\'s agriculture.',
+      'features_page_description_2':
+          'From intelligent pest management to precision irrigation, our features provide actionable insights, helping you cultivate smarter and more sustainably.',
+      'features_page_weather_title': 'AI-Enhanced Hyper-local Weather',
+      'features_page_weather_content':
+          'Receive highly accurate, localized weather predictions powered by AI, crucial for planning irrigation, planting, and harvesting cycles in Kerala\'s varied topography.',
+      'features_page_market_title': 'Predictive Market Price Analysis (AI)',
+      'features_page_market_content':
+          'Leverage AI algorithms to forecast market prices for Kerala\'s major crops, helping you optimize selling times and maximize profits.',
+      'features_page_pest_disease_title': 'AI-Powered Pest & Disease Detection',
+      'features_page_pest_disease_content':
+          'Utilize image recognition and machine learning to identify crop diseases and pest infestations early, with AI-driven recommendations for immediate intervention.',
+      'features_page_crop_health_title':
+          'Satellite & Drone-based Crop Health Monitoring',
+      'features_page_crop_health_content':
+          'Monitor your fields with high-resolution satellite imagery and optional drone data, analyzed by AI to assess crop health, nutrient deficiencies, and water stress.',
+
+      // Schemes Page Content
+      'schemes_title': 'AI-Curated Government Schemes & Subsidies',
+      'schemes_page_description_1':
+          'Krishi Saghi employs AI to match eligible farmers with relevant government schemes, subsidies, and grants tailored for Kerala\'s agricultural sector. Never miss an opportunity for support.',
+      'schemes_page_description_2':
+          'Our intelligent system simplifies the complex application process by providing personalized guidance on eligibility criteria, required documents, and application deadlines.',
+      'schemes_page_central_title': 'Central Schemes: AI Eligibility Check',
+      'schemes_page_central_content':
+          'Discover national agricultural schemes like PM-KISAN and PMFBY, with AI-powered checks to determine your eligibility and guide you through the application process.',
+      'schemes_page_state_title': 'Kerala State Schemes: Personalized Match',
+      'schemes_page_state_content':
+          'Access a curated list of agricultural programs specific to Kerala, including support for rubber, coconut, spices, and paddy cultivation, with AI matching based on your farm profile.',
+
+      // Krishi Saghi Page Content
+      'krishi_saghi_main_title': 'Krishi Saghi: Your AI-Powered Agricultural Companion',
+      'krishi_saghi_page_description_1':
+          'Krishi Saghi is more than an app; it\'s a commitment to transform Kerala\'s agriculture through artificial intelligence. We stand with farmers, offering intelligent solutions for every stage of cultivation.',
+      'krishi_saghi_page_description_2':
+          'Built on trust, innovation, and a deep understanding of local farming needs, our platform continuously evolves, integrating the latest AI advancements to serve the farming community better.',
+      'krishi_saghi_page_vision_title': 'Vision: AI-Driven Prosperity for Kerala Farmers',
+      'krishi_saghi_page_vision_content':
+          'To foster a future where every farmer in Kerala is empowered by AI to achieve self-reliance, optimal productivity, and contribute significantly to national food security.',
+      'krishi_saghi_page_values_title': 'Core Values: AI, Sustainability, Community, Innovation',
+      'krishi_saghi_page_values_content':
+          'Our foundation rests on empowering farmers with AI, promoting sustainable practices, building a strong community, and relentlessly innovating for agricultural excellence.',
+
+      // Contact Page Content
+      'contact_title': 'Contact Us for AI Support',
+      'contact_page_description_1':
+          'We are here to help! For any questions, feedback, or support regarding our AI-powered solutions, please reach out to the Krishi Saghi team.',
+      'contact_page_description_2':
+          'Your insights are vital as we continuously enhance our services to provide the best AI-assisted farming experience for Kerala farmers.',
+      'contact_page_email_title': 'AI Support & General Inquiries',
+      'contact_page_email_content':
+          'For technical assistance or questions about our AI features, email us at support@krishisaghi.com. We aim to respond within 24 hours.',
+      'contact_page_phone_title': 'Phone Support',
+      'contact_page_phone_content':
+          'You can also reach us by phone during business hours: +91 12345 67890 (Monday - Friday, 9 AM - 5 PM IST).',
+
+      // Login Page Content (Updated and new keys)
+      'login_title': 'Login',
+      'login_username_hint': 'Enter your username',
+      'login_password_hint': 'Enter your password',
+      'login_button_text': 'Login',
+      'login_forgot_password': 'Forgot Password?',
+      'login_register_now': 'Don\'t have an account? Register Now',
+      'login_success_message': 'Login Successful!',
+      'login_failure_message': 'Invalid username or password.',
+      'login_type_farmer': 'Farmer',
+      'login_type_authority': 'Authority Member',
+      'login_select_type': 'Select Login Type',
+      'farmer_contact_hint': 'Enter Contact Number',
+      'farmer_aadhar_hint': 'Enter Aadhar Card Number',
+      'farmer_name_hint': 'Enter Your Name',
+      'farmer_proceed_button': 'Proceed',
+      'farmer_otp_sent': 'OTP sent to %s. Please enter to verify.',
+      'farmer_enter_otp_hint': 'Enter OTP',
+      'farmer_verify_otp_button': 'Verify OTP',
+      'farmer_resend_otp_button': 'Resend OTP',
+      'farmer_go_back_button': 'Go Back',
+      'farmer_registration_success':
+          'Registration successful! Please verify OTP to complete login.',
+      'farmer_otp_success': 'OTP Verified. Login Successful!',
+      'farmer_otp_failure': 'Invalid OTP. Please try again.',
+      'farmer_user_exists':
+          'User already registered. OTP sent to registered number.',
+      'farmer_registration_failure': 'Registration failed. Please try again.',
+      'farmer_invalid_inputs': 'Please fill all required fields.',
+      'farmer_invalid_contact_aadhar_format':
+          'Invalid Contact Number or Aadhar Card Number format.',
+      'authority_login_success': 'Authority Login Successful!',
+      'authority_login_failure': 'Invalid username or password for Authority.',
+      'login_page_welcome': 'Login to your account',
+    },
+    'ml': {
+      'app_title': 'കൃഷി സഖി: കേരള കർഷകർക്കായി AI',
+      'home': 'ഹോം',
+      'about': 'വിവരണം',
+      'features': 'സവിശേഷതകൾ',
+      'schemes': 'പദ്ധതികൾ',
+      'krishi_saghi': 'കൃഷി സഖി',
+      'contact': 'ബന്ധപ്പെടുക',
+      'login': 'ലോഗിൻ',
+      'page_not_found': 'പേജ് കണ്ടെത്തിയില്ല',
+      'english_button': 'ഇംഗ്ലീഷ്',
+      'malayalam_button': 'മലയാളം',
+
+      // About Page Content
+      'about_title': 'കൃഷി സഖിയെക്കുറിച്ച്: കേരള കാർഷിക വിപ്ലവത്തിന് AI',
+      'about_page_description_1':
+          'കേരളത്തിലെ കാർഷിക മേഖലയുടെ ഹൃദയത്തിലേക്ക് AI, മെഷീൻ ലേണിംഗ് എന്നിവ എത്തിക്കുന്നതിൽ കൃഷി സഖി മുന്നിട്ട് നിൽക്കുന്നു. പരമ്പരാഗത രീതികളും ആധുനിക കണ്ടുപിടുത്തങ്ങളും തമ്മിലുള്ള വിടവ് നികത്തിക്കൊണ്ട്, കർഷകരെ മികച്ച തീരുമാനമെടുക്കാൻ സഹായിക്കുന്ന ബുദ്ധിപരമായ ഉപകരണങ്ങൾ ഞങ്ങൾ നൽകുന്നു.',
+      'about_page_description_2':
+          'AI സ്പെഷ്യലിസ്റ്റുകൾ, കാർഷിക ശാസ്ത്രജ്ഞർ, പ്രാദേശിക കർഷകർ എന്നിവരുടെ സഹകരണത്തോടെ വികസിപ്പിച്ചെടുത്ത ഞങ്ങളുടെ പ്ലാറ്റ്ഫോം, കേരളത്തിന്റെ വൈവിധ്യമാർന്ന വിളകൾക്കും കാലാവസ്ഥയ്ക്കും അനുയോജ്യമായ സുസ്ഥിരവും ലാഭകരവുമായ കാർഷിക വ്യവസ്ഥകൾ വളർത്താൻ ലക്ഷ്യമിടുന്നു.',
+      'about_page_mission_title': 'ഞങ്ങളുടെ AI-അധിഷ്ഠിത ദൗത്യം',
+      'about_page_mission_content':
+          'AI-പവർഡ് കാർഷിക വിവരങ്ങളിലേക്കുള്ള പ്രവേശനം ജനാധിപത്യവൽക്കരിക്കുക, കേരളത്തിലെ ഓരോ കർഷകനും സുസ്ഥിര വളർച്ച, വർദ്ധിച്ച വിളവ്, മെച്ചപ്പെട്ട ഉപജീവനമാർഗ്ഗം എന്നിവ ഉറപ്പാക്കുക.',
+      'about_page_team_title': 'ഞങ്ങളുടെ സമർപ്പിത AI & അഗ്രോണമി ടീം',
+      'about_page_team_content':
+          'കേരളത്തിലെ കാർഷിക നവീകരണം മുന്നോട്ട് കൊണ്ടുപോകാൻ പ്രതിജ്ഞാബദ്ധരായ ഡാറ്റാ ശാസ്ത്രജ്ഞർ, അഗ്രോണമിസ്റ്റുകൾ, സോഫ്റ്റ്‌വെയർ എഞ്ചിനീയർമാർ, കമ്മ്യൂണിറ്റി ഔട്ട്‌റീച്ച് സ്പെഷ്യലിസ്റ്റുകൾ എന്നിവരടങ്ങുന്ന ഒരു സംഘം.',
+
+      // Home Page Content
+      'home_title': 'കേരളത്തിലെ കർഷകർക്കായി AI-അധിഷ്ഠിത സ്മാർട്ട് ഫാമിംഗ്',
+      'home_page_description_1':
+          'കേരളത്തിന്റെ അതുല്യമായ കാർഷിക സാഹചര്യങ്ങൾക്കായി വ്യക്തിഗത ഉൾക്കാഴ്ചകളും ഉപകരണങ്ങളും നൽകുന്നതിന് കൃഷി സഖി നൂതന AI സംയോജിപ്പിക്കുന്നു. അത്യാധുനിക സാങ്കേതികവിദ്യ ഉപയോഗിച്ച് നിങ്ങളുടെ വിളവ് ഒപ്റ്റിമൈസ് ചെയ്യുകയും സുസ്ഥിരമായ രീതികൾ സ്വീകരിക്കുകയും ചെയ്യുക.',
+      'home_page_description_2':
+          'ബുദ്ധിപരമായ വിള ആരോഗ്യ നിരീക്ഷണവും പ്രാദേശിക വിപണി പ്രവണതകൾക്കായുള്ള പ്രവചന വിശകലനവും മുതൽ, ഞങ്ങളുടെ പ്ലാറ്റ്ഫോം എല്ലാ കർഷകരെയും പിന്തുണയ്ക്കുന്നു. ഞങ്ങളുടെ കമ്മ്യൂണിറ്റിയിൽ ചേരുക, നിങ്ങളുടെ കാർഷിക യാത്രയിൽ വിപ്ലവം സൃഷ്ടിക്കുക.',
+      'home_page_updates_title': 'തത്സമയ AI ഉൾക്കാഴ്ചകളും കാലാവസ്ഥയും',
+      'home_page_updates_content':
+          'കേരളത്തിലെ പ്രത്യേക പ്രദേശങ്ങൾക്ക് അനുയോജ്യമായ AI-അധിഷ്ഠിത കൃത്യമായ കാലാവസ്ഥാ പ്രവചനങ്ങൾ, മണ്ണിന്റെ ആരോഗ്യ വിശകലനം, വിള വളർച്ചാ പ്രവചനങ്ങൾ എന്നിവ നേടുക.',
+      'home_page_community_title': 'കേരള കർഷകരുമായി ബന്ധപ്പെടുക',
+      'home_page_community_content':
+          'കേരളത്തിലുടനീളമുള്ള ഞങ്ങളുടെ ഊർജ്ജസ്വലമായ കർഷക സമൂഹത്തിൽ അറിവ് പങ്കിടുക, AI കാർഷിക വിദ്യകൾ ചർച്ച ചെയ്യുക, വിദഗ്ദ്ധോപദേശം നേടുക.',
+      'home_page_prompt_title': 'ദ്രുത നുറുങ്ങ്!',
+      'home_page_prompt_message':
+          'ഞങ്ങളുടെ AI സവിശേഷതകൾ പര്യവേക്ഷണം ചെയ്യുക, നിങ്ങളുടെ കൃഷിയുടെ ഉൽപ്പാദനക്ഷമത എങ്ങനെ മാറ്റാമെന്ന് കണ്ടെത്തുക!',
+      'home_page_prompt_dismiss_button': 'മനസ്സിലായി!',
+
+      // Features Page Content
+      'features_title': 'കേരളത്തിനായുള്ള വിപുലമായ AI കാർഷിക സവിശേഷതകൾ',
+      'features_page_description_1':
+          'കൃഷി സഖിയുടെ സമഗ്രമായ AI-പവർഡ് ടൂളുകളുടെ സഹായത്തോടെ നിങ്ങളുടെ കൃഷിയുടെ സാധ്യതകൾ തുറക്കുക. കേരളത്തിലെ കാർഷിക മേഖലയിലെ അതുല്യമായ വെല്ലുവിളികൾക്കും അവസരങ്ങൾക്കുമായി രൂപകൽപ്പന ചെയ്തത്.',
+      'features_page_description_2':
+          'ബുദ്ധിപരമായ കീടനാശിനി പരിപാലനം മുതൽ കൃത്യമായ ജലസേചനം വരെ, ഞങ്ങളുടെ സവിശേഷതകൾ പ്രായോഗികമായ ഉൾക്കാഴ്ചകൾ നൽകുന്നു, ഇത് നിങ്ങൾക്ക് കൂടുതൽ ബുദ്ധിപരമായും സുസ്ഥിരമായും കൃഷി ചെയ്യാൻ സഹായിക്കുന്നു.',
+      'features_page_weather_title': 'AI-മെച്ചപ്പെടുത്തിയ പ്രാദേശിക കാലാവസ്ഥ',
+      'features_page_weather_content':
+          'AI ഉപയോഗിച്ച് പ്രവർത്തിക്കുന്ന, അതീവ കൃത്യതയുള്ള, പ്രാദേശിക കാലാവസ്ഥാ പ്രവചനങ്ങൾ നേടുക, ഇത് കേരളത്തിന്റെ വൈവിധ്യമാർന്ന ഭൂപ്രകൃതിയിൽ ജലസേചനം, നടീൽ, വിളവെടുപ്പ് ഷെഡ്യൂളുകൾ ആസൂത്രണം ചെയ്യുന്നതിന് നിർണായകമാണ്.',
+      'features_page_market_title': 'പ്രവചനാത്മക വിപണി വില വിശകലനം (AI)',
+      'features_page_market_content':
+          'കേരളത്തിലെ പ്രധാന വിളകൾക്ക് വിപണി വില പ്രവചിക്കാൻ AI അൽഗോരിതങ്ങൾ ഉപയോഗിക്കുക, ഇത് വിൽക്കുന്നതിനുള്ള ഏറ്റവും മികച്ച സമയം തിരഞ്ഞെടുക്കാനും ലാഭം വർദ്ധിപ്പിക്കാനും നിങ്ങളെ സഹായിക്കുന്നു.',
+      'features_page_pest_disease_title': 'AI-അധിഷ്ഠിത കീട-രോഗ കണ്ടെത്തൽ',
+      'features_page_pest_disease_content':
+          'വിള രോഗങ്ങളെയും കീടബാധകളെയും നേരത്തെ തിരിച്ചറിയാൻ ഇമേജ് റെക്കഗ്നിഷനും മെഷീൻ ലേണിംഗും ഉപയോഗിക്കുക, ഉടനടി ഇടപെടലിനായി AI-അധിഷ്ഠിത ശുപാർശകൾ സഹിതം.',
+      'features_page_crop_health_title':
+          'ഉപഗ്രഹ, ഡ്രോൺ അധിഷ്ഠിത വിള ആരോഗ്യ നിരീക്ഷണം',
+      'features_page_crop_health_content':
+          'ഉയർന്ന റെസല്യൂഷനുള്ള ഉപഗ്രഹ ചിത്രങ്ങളും ഓപ്ഷണൽ ഡ്രോൺ ഡാറ്റയും ഉപയോഗിച്ച് നിങ്ങളുടെ വയലുകൾ നിരീക്ഷിക്കുക, വിള ആരോഗ്യം, പോഷകക്കുറവുകൾ, ജലസമ്മർദ്ദം എന്നിവ വിലയിരുത്താൻ AI വിശകലനം ചെയ്യുന്നു.',
+
+      // Schemes Page Content
+      'schemes_title': 'AI-തിരഞ്ഞെടുത്ത സർക്കാർ പദ്ധതികളും സബ്‌സിഡികളും',
+      'schemes_page_description_1':
+          'കേരളത്തിലെ കാർഷിക മേഖലയ്ക്ക് അനുയോജ്യമായ സർക്കാർ പദ്ധതികൾ, സബ്‌സിഡികൾ, ഗ്രാന്റുകൾ എന്നിവയുമായി യോഗ്യരായ കർഷകരെ ബന്ധിപ്പിക്കാൻ കൃഷി സഖി AI ഉപയോഗിക്കുന്നു. പിന്തുണയ്ക്കുള്ള ഒരു അവസരവും നഷ്ടപ്പെടുത്തരുത്.',
+      'schemes_page_description_2':
+          'യോഗ്യതാ മാനദണ്ഡങ്ങൾ, ആവശ്യമായ രേഖകൾ, അപേക്ഷാ സമയപരിധികൾ എന്നിവയെക്കുറിച്ചുള്ള വ്യക്തിഗത മാർഗ്ഗനിർദ്ദേശം നൽകിക്കൊണ്ട് ഞങ്ങളുടെ ബുദ്ധിപരമായ സംവിധാനം സങ്കീർണ്ണമായ അപേക്ഷാ പ്രക്രിയ ലളിതമാക്കുന്നു.',
+      'schemes_page_central_title': 'കേന്ദ്ര പദ്ധതികൾ: AI യോഗ്യതാ പരിശോധന',
+      'schemes_page_central_content':
+          'പ്രധാനമന്ത്രി കിസാൻ, പിഎംഎഫ്ബിഐ പോലുള്ള ദേശീയ കാർഷിക പദ്ധതികൾ കണ്ടെത്തുക, നിങ്ങളുടെ യോഗ്യത നിർണ്ണയിക്കാനും അപേക്ഷാ പ്രക്രിയയിലൂടെ നിങ്ങളെ നയിക്കാനും AI-പവർഡ് പരിശോധനകൾ ഉപയോഗിക്കുക.',
+      'schemes_page_state_title': 'കേരള സംസ്ഥാന പദ്ധതികൾ: വ്യക്തിഗത പൊരുത്തപ്പെടുത്തൽ',
+      'schemes_page_state_content':
+          'റബ്ബർ, തെങ്ങ്, സുഗന്ധവ്യഞ്ജനങ്ങൾ, നെൽകൃഷി എന്നിവയ്ക്കുള്ള പിന്തുണ ഉൾപ്പെടെ കേരളത്തിന് മാത്രമുള്ള കാർഷിക പരിപാടികളുടെ ഒരു ക്യുറേറ്റഡ് ലിസ്റ്റ് ആക്സസ് ചെയ്യുക, നിങ്ങളുടെ കാർഷിക പ്രൊഫൈലിനെ അടിസ്ഥാനമാക്കി AI പൊരുത്തപ്പെടുത്തൽ നടത്തുന്നു.',
+
+      // Krishi Saghi Page Content
+      'krishi_saghi_main_title': 'കൃഷി സഖി: നിങ്ങളുടെ AI-അധിഷ്ഠിത കാർഷിക പങ്കാളി',
+      'krishi_saghi_page_description_1':
+          'കൃഷി സഖി ഒരു ആപ്പ് എന്നതിലുപരിയാണ്; കൃത്രിമ ബുദ്ധിയിലൂടെ കേരളത്തിന്റെ കൃഷിയെ രൂപാന്തരപ്പെടുത്താനുള്ള ഒരു പ്രതിബദ്ധതയാണിത്. കർഷകരോടൊപ്പം ഞങ്ങൾ നിൽക്കുന്നു, കൃഷിയുടെ ഓരോ ഘട്ടത്തിലും ബുദ്ധിപരമായ പരിഹാരങ്ങൾ നൽകുന്നു.',
+      'krishi_saghi_page_description_2':
+          'വിശ്വാസം, നവീകരണം, പ്രാദേശിക കാർഷിക ആവശ്യങ്ങളെക്കുറിച്ചുള്ള ആഴത്തിലുള്ള ധാരണ എന്നിവയുടെ അടിസ്ഥാനത്തിൽ നിർമ്മിച്ച ഞങ്ങളുടെ പ്ലാറ്റ്ഫോം, കാർഷിക സമൂഹത്തെ മികച്ച രീതിയിൽ സേവിക്കുന്നതിനായി ഏറ്റവും പുതിയ AI മുന്നേറ്റങ്ങൾ സംയോജിപ്പിച്ച് നിരന്തരം വികസിച്ചുകൊണ്ടിരിക്കുന്നു.',
+      'krishi_saghi_page_vision_title':
+          'കാഴ്ചപ്പാട്: കേരളത്തിലെ കർഷകർക്ക് AI-അധിഷ്ഠിത സമൃദ്ധി',
+      'krishi_saghi_page_vision_content':
+          'കേരളത്തിലെ ഓരോ കർഷകനും AI ഉപയോഗിച്ച് സ്വയംപര്യാപ്തതയും ഒപ്റ്റിമൽ ഉൽപ്പാദനക്ഷമതയും നേടാനും ദേശീയ ഭക്ഷ്യസുരക്ഷയ്ക്ക് കാര്യമായ സംഭാവന നൽകാനും കഴിയുന്ന ഒരു ഭാവി വളർത്തുക.',
+      'krishi_saghi_page_values_title': 'പ്രധാന മൂല്യങ്ങൾ: AI, സുസ്ഥിരത, സമൂഹം, നവീകരണം',
+      'krishi_saghi_page_values_content':
+          'AI ഉപയോഗിച്ച് കർഷകരെ ശാക്തീകരിക്കുക, സുസ്ഥിരമായ രീതികൾ പ്രോത്സാഹിപ്പിക്കുക, ശക്തമായ ഒരു സമൂഹം കെട്ടിപ്പടുക്കുക, കാർഷിക മികവിനായി നിരന്തരം നവീകരിക്കുക എന്നിവയാണ് ഞങ്ങളുടെ അടിസ്ഥാനം.',
+
+      // Contact Page Content
+      'contact_title': 'AI പിന്തുണയ്ക്കായി ഞങ്ങളെ ബന്ധപ്പെടുക',
+      'contact_page_description_1':
+          'സഹായിക്കാൻ ഞങ്ങൾ ഇവിടെയുണ്ട്! ഞങ്ങളുടെ AI-പവർഡ് പരിഹാരങ്ങളെക്കുറിച്ച് എന്തെങ്കിലും ചോദ്യങ്ങളോ, അഭിപ്രായങ്ങളോ, അല്ലെങ്കിൽ പിന്തുണ ആവശ്യമുണ്ടെങ്കിലോ, കൃഷി സഖി ടീമുമായി ബന്ധപ്പെടാൻ മടിക്കരുത്.',
+      'contact_page_description_2':
+          'കേരളത്തിലെ കർഷകർക്ക് ഏറ്റവും മികച്ച AI-അസിസ്റ്റഡ് കാർഷിക അനുഭവം നൽകുന്നതിനായി ഞങ്ങൾ ഞങ്ങളുടെ സേവനങ്ങൾ തുടർച്ചയായി മെച്ചപ്പെടുത്തുമ്പോൾ നിങ്ങളുടെ ഉൾക്കാഴ്ചകൾ വളരെ പ്രധാനമാണ്.',
+      'contact_page_email_title': 'AI പിന്തുണയും പൊതുവായ അന്വേഷണങ്ങളും',
+      'contact_page_email_content':
+          'സാങ്കേതിക സഹായത്തിനോ ഞങ്ങളുടെ AI സവിശേഷതകളെക്കുറിച്ചുള്ള ചോദ്യങ്ങൾക്കോ, support@krishisaghi.com എന്ന വിലാസത്തിൽ ഞങ്ങൾക്ക് ഇമെയിൽ ചെയ്യുക. 24 മണിക്കൂറിനുള്ളിൽ പ്രതികരിക്കാൻ ഞങ്ങൾ ശ്രമിക്കുന്നു.',
+      'contact_page_phone_title': 'ഫോൺ പിന്തുണ',
+      'contact_page_phone_content':
+          'പ്രവൃത്തി സമയങ്ങളിൽ നിങ്ങൾക്ക് ഞങ്ങളെ ഫോണിൽ ബന്ധപ്പെടാം: +91 12345 67890 (തിങ്കൾ - വെള്ളി, രാവിലെ 9 - വൈകുന്നേരം 5 IST).',
+
+      // Login Page Content (Updated and new keys)
+      'login_title': 'ലോഗിൻ',
+      'login_username_hint': 'നിങ്ങളുടെ ഉപയോക്തൃനാമം നൽകുക',
+      'login_password_hint': 'നിങ്ങളുടെ പാസ്‌വേഡ് നൽകുക',
+      'login_button_text': 'ലോഗിൻ',
+      'login_forgot_password': 'പാസ്‌വേഡ് മറന്നോ?',
+      'login_register_now': 'അക്കൗണ്ട് ഇല്ലേ? ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക',
+      'login_success_message': 'ലോഗിൻ വിജയിച്ചു!',
+      'login_failure_message': 'തെറ്റായ ഉപയോക്തൃനാമം അല്ലെങ്കിൽ പാസ്‌വേഡ്.',
+      'login_type_farmer': 'കർഷകൻ',
+      'login_type_authority': 'അതോറിറ്റി അംഗം',
+      'login_select_type': 'ലോഗിൻ തരം തിരഞ്ഞെടുക്കുക',
+      'farmer_contact_hint': 'ബന്ധപ്പെടാനുള്ള നമ്പർ നൽകുക',
+      'farmer_aadhar_hint': 'ആധാർ കാർഡ് നമ്പർ നൽകുക',
+      'farmer_name_hint': 'നിങ്ങളുടെ പേര് നൽകുക',
+      'farmer_proceed_button': 'തുടരുക',
+      'farmer_otp_sent': 'OTP %s-ലേക്ക് അയച്ചിട്ടുണ്ട്. ദയവായി പരിശോധിക്കാൻ നൽകുക.',
+      'farmer_enter_otp_hint': 'OTP നൽകുക',
+      'farmer_verify_otp_button': 'OTP പരിശോധിക്കുക',
+      'farmer_resend_otp_button': 'OTP വീണ്ടും അയക്കുക',
+      'farmer_go_back_button': 'തിരികെ പോകുക',
+      'farmer_registration_success':
+          'രജിസ്ട്രേഷൻ വിജയിച്ചു! ലോഗിൻ പൂർത്തിയാക്കാൻ OTP പരിശോധിക്കുക.',
+      'farmer_otp_success': 'OTP പരിശോധിച്ചു. ലോഗിൻ വിജയിച്ചു!',
+      'farmer_otp_failure': 'തെറ്റായ OTP. ദയവായി വീണ്ടും ശ്രമിക്കുക.',
+      'farmer_user_exists':
+          'ഉപയോക്താവ് ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്. രജിസ്റ്റർ ചെയ്ത നമ്പറിലേക്ക് OTP അയച്ചിട്ടുണ്ട്.',
+      'farmer_registration_failure': 'രജിസ്ട്രേഷൻ പരാജയപ്പെട്ടു. ദയവായി വീണ്ടും ശ്രമിക്കുക.',
+      'farmer_invalid_inputs': 'ആവശ്യമുള്ള എല്ലാ വിവരങ്ങളും പൂരിപ്പിക്കുക.',
+      'farmer_invalid_contact_aadhar_format': 'തെറ്റായ ബന്ധപ്പെടാനുള്ള നമ്പറോ ആധാർ കാർഡ് നമ്പറോ.',
+      'authority_login_success': 'അതോറിറ്റി ലോഗിൻ വിജയിച്ചു!',
+      'authority_login_failure': 'അതോറിറ്റിക്കുള്ള ഉപയോക്തൃനാമം അല്ലെങ്കിൽ പാസ്വേഡ് തെറ്റാണ്.',
+      'login_page_welcome': 'നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് ലോഗിൻ ചെയ്യുക',
+    },
+  };
+
+  String getString(String key, {List<String>? args}) {
+    String langCode = _currentLanguage == AppLanguage.english ? 'en' : 'ml';
+    String? value = _localizedStrings[langCode]?[key];
+    if (value == null) {
+      // Return a user-friendly placeholder string with a textual indicator for missing translation
+      value = '(?) $key';
+    }
+    if (args != null) {
+      for (int i = 0; i < args.length; i++) {
+        value = value!.replaceAll('%s', args[i]);
+      }
+    }
+    return value!;
+  }
+
+  void setLanguage(AppLanguage language) {
+    if (_currentLanguage != language) {
+      _currentLanguage = language;
+      notifyListeners();
+    }
+  }
+}
+
+void main() {
+  runApp(
+    ChangeNotifierProvider<LanguageProvider>(
+      create: (BuildContext context) => LanguageProvider(),
+      builder: (BuildContext context, Widget? child) => const KrishiSaghiApp(),
+    ),
+  );
+}
+
+/// A reusable card widget for displaying themed content blocks.
+class _ContentCard extends StatelessWidget {
+  final String titleKey;
+  final String contentKey;
+  final String? imageUrl;
+  final List<Widget>? children; // Allows adding more widgets inside the card
+
+  const _ContentCard({
+    required this.titleKey,
+    required this.contentKey,
+    this.imageUrl,
+    this.children, // Initialize children in the constructor
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final LanguageProvider languageProvider =
+        Provider.of<LanguageProvider>(context);
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 10.0),
+      elevation: 6.0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              languageProvider.getString(titleKey),
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.green[700],
+                  ),
+            ),
+            const SizedBox(height: 10),
+            if (imageUrl != null) ...<Widget>[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12.0),
+                child: Image.network(
+                  imageUrl!,
+                  height: 180,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  errorBuilder: (BuildContext context, Object error,
+                          StackTrace? stackTrace) =>
+                      const Icon(Icons.broken_image,
+                          size: 180, color: Colors.grey),
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
+            Text(
+              languageProvider.getString(contentKey),
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            if (children != null && children!.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 10),
+              ...children!,
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _animationController;
+  late Animation<double> _fadeAnimation;
+  late Animation<Offset> _slideAnimation;
+  late Animation<double> _scaleAnimation;
+  bool _promptVisible = false; // Controls if the prompt widget is in the tree
+  bool _promptDismissedForSession = false; // To prevent reappearing in the same session
+
+  @override
+  void initState() {
+    super.initState();
+    _animationController = AnimationController(
+      vsync: this,
+      duration:
+          const Duration(milliseconds: 700), // Slightly longer duration for multiple animations
+    );
+    _fadeAnimation = CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.easeOut,
+    );
+    _slideAnimation = Tween<Offset>(
+      begin: const Offset(0.0, -0.2), // Start slightly above
+      end: Offset.zero,
+    ).animate(CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.easeOutCubic, // A more dynamic slide curve
+    ));
+    _scaleAnimation = Tween<double>(
+      begin: 0.9, // Start slightly smaller
+      end: 1.0,
+    ).animate(CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.elasticOut, // A bouncy scale effect
+    ));
+
+    _animationController.addStatusListener((AnimationStatus status) {
+      if (status == AnimationStatus.dismissed) {
+        if (mounted) {
+          setState(() {
+            _promptVisible = false; // Remove from tree after fully dismissed
+          });
+        }
+      }
+    });
+
+    _schedulePromptDisplay();
+  }
+
+  void _schedulePromptDisplay() {
+    if (!_promptDismissedForSession) {
+      Future<void>.delayed(const Duration(seconds: 1), () {
+        // Short delay before showing
+        if (mounted) {
+          setState(() {
+            _promptVisible = true; // Add to tree
+          });
+          _animationController.forward(); // Start fade in
+        }
+      });
+    }
+  }
+
+  void _dismissPrompt() {
+    _animationController.reverse().whenComplete(() {
+      if (mounted) {
+        setState(() {
+          _promptDismissedForSession =
+              true; // Mark as dismissed for this session
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final LanguageProvider languageProvider =
+        Provider.of<LanguageProvider>(context);
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          if (_promptVisible) // Only include in the tree if it's meant to be visible or fading out
+            FadeTransition(
+              opacity: _fadeAnimation,
+              child: SlideTransition(
+                position: _slideAnimation,
+                child: ScaleTransition(
+                  scale: _scaleAnimation,
+                  child: Card(
+                    margin: const EdgeInsets.only(bottom: 20.0),
+                    elevation: 8.0, // Increased elevation for prominence
+                    shape: RoundedRectangleBorder(
+                        borderRadius:
+                            BorderRadius.circular(16.0)), // More rounded corners
+                    child: Padding(
+                      padding: const EdgeInsets.all(18.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            languageProvider.getString('home_page_prompt_title'),
+                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.green[800],
+                                ),
+                          ),
+                          const SizedBox(height: 10.0),
+                          Text(
+                            languageProvider
+                                .getString('home_page_prompt_message'),
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                          const SizedBox(height: 20.0),
+                          Align(
+                            alignment: Alignment.bottomRight,
+                            child: ElevatedButton.icon(
+                              // Using ElevatedButton.icon for a richer button
+                              onPressed: _dismissPrompt,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.green[700],
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 20, vertical: 12),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10.0),
+                                ),
+                                elevation: 4.0,
+                              ),
+                              icon: const Icon(Icons.check_circle_outline),
+                              label: Text(languageProvider
+                                  .getString('home_page_prompt_dismiss_button')),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          Text(
+            languageProvider.getString('home_title'),
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green[800],
+                ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            languageProvider.getString('home_page_description_1'),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12.0),
+            child: Image.network(
+              'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg',
+              height: 200,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder:
+                  (BuildContext context, Object error, StackTrace? stackTrace) =>
+                      const Icon(Icons.broken_image,
+                          size: 200, color: Colors.grey),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            languageProvider.getString('home_page_description_2'),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 20),
+          _ContentCard(
+            titleKey: 'home_page_updates_title',
+            contentKey: 'home_page_updates_content',
+            imageUrl:
+                'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+          ),
+          _ContentCard(
+            titleKey: 'home_page_community_title',
+            contentKey: 'home_page_community_content',
+            imageUrl:
+                'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class AboutPage extends StatelessWidget {
+  const AboutPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final LanguageProvider languageProvider =
+        Provider.of<LanguageProvider>(context);
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            languageProvider.getString('about_title'),
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green[800],
+                ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            languageProvider.getString('about_page_description_1'),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12.0),
+            child: Image.network(
+              'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+              height: 200,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder:
+                  (BuildContext context, Object error, StackTrace? stackTrace) =>
+                      const Icon(Icons.broken_image,
+                          size: 200, color: Colors.grey),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            languageProvider.getString('about_page_description_2'),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 20),
+          _ContentCard(
+            titleKey: 'about_page_mission_title',
+            contentKey: 'about_page_mission_content',
+            imageUrl:
+                'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+          ),
+          _ContentCard(
+            titleKey: 'about_page_team_title',
+            contentKey: 'about_page_team_content',
+            imageUrl:
+                'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class FeaturesPage extends StatelessWidget {
+  const FeaturesPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final LanguageProvider languageProvider =
+        Provider.of<LanguageProvider>(context);
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            languageProvider.getString('features_title'),
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green[800],
+                ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            languageProvider.getString('features_page_description_1'),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12.0),
+            child: Image.network(
+              'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+              height: 200,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder:
+                  (BuildContext context, Object error, StackTrace? stackTrace) =>
+                      const Icon(Icons.broken_image,
+                          size: 200, color: Colors.grey),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            languageProvider.getString('features_page_description_2'),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 20),
+          _ContentCard(
+            titleKey: 'features_page_weather_title',
+            contentKey: 'features_page_weather_content',
+            imageUrl:
+                'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+          ),
+          _ContentCard(
+            titleKey: 'features_page_market_title',
+            contentKey: 'features_page_market_content',
+            imageUrl:
+                'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+          ),
+          _ContentCard(
+            titleKey: 'features_page_pest_disease_title',
+            contentKey: 'features_page_pest_disease_content',
+            imageUrl:
+                'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+          ),
+          _ContentCard(
+            titleKey: 'features_page_crop_health_title',
+            contentKey: 'features_page_crop_health_content',
+            imageUrl:
+                'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class SchemesPage extends StatelessWidget {
+  const SchemesPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final LanguageProvider languageProvider =
+        Provider.of<LanguageProvider>(context);
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            languageProvider.getString('schemes_title'),
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green[800],
+                ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            languageProvider.getString('schemes_page_description_1'),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12.0),
+            child: Image.network(
+              'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+              height: 200,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder:
+                  (BuildContext context, Object error, StackTrace? stackTrace) =>
+                      const Icon(Icons.broken_image,
+                          size: 200, color: Colors.grey),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            languageProvider.getString('schemes_page_description_2'),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 20),
+          _ContentCard(
+            titleKey: 'schemes_page_central_title',
+            contentKey: 'schemes_page_central_content',
+            imageUrl:
+                'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+          ),
+          _ContentCard(
+            titleKey: 'schemes_page_state_title',
+            contentKey: 'schemes_page_state_content',
+            imageUrl:
+                'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class KrishiSaghiPage extends StatelessWidget {
+  const KrishiSaghiPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final LanguageProvider languageProvider =
+        Provider.of<LanguageProvider>(context);
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            languageProvider.getString('krishi_saghi_main_title'),
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green[800],
+                ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            languageProvider.getString('krishi_saghi_page_description_1'),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12.0),
+            child: Image.network(
+              'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+              height: 200,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder:
+                  (BuildContext context, Object error, StackTrace? stackTrace) =>
+                      const Icon(Icons.broken_image,
+                          size: 200, color: Colors.grey),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            languageProvider.getString('krishi_saghi_page_description_2'),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 20),
+          _ContentCard(
+            titleKey: 'krishi_saghi_page_vision_title',
+            contentKey: 'krishi_saghi_page_vision_content',
+            imageUrl:
+                'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+          ),
+          _ContentCard(
+            titleKey: 'krishi_saghi_page_values_title',
+            contentKey: 'krishi_saghi_page_values_content',
+            imageUrl:
+                'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class ContactPage extends StatelessWidget {
+  const ContactPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final LanguageProvider languageProvider =
+        Provider.of<LanguageProvider>(context);
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            languageProvider.getString('contact_title'),
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green[800],
+                ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            languageProvider.getString('contact_page_description_1'),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12.0),
+            child: Image.network(
+              'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+              height: 200,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder:
+                  (BuildContext context, Object error, StackTrace? stackTrace) =>
+                      const Icon(Icons.broken_image,
+                          size: 200, color: Colors.grey),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            languageProvider.getString('contact_page_description_2'),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 20),
+          _ContentCard(
+            titleKey: 'contact_page_email_title',
+            contentKey: 'contact_page_email_content',
+            imageUrl:
+                'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+          ),
+          _ContentCard(
+            titleKey: 'contact_page_phone_title',
+            contentKey: 'contact_page_phone_content',
+            imageUrl:
+                'https://www.gstatic.com/flutter-onestack-prototype/genui/example_1.jpg', // Placeholder
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Defines the available login types.
+enum _LoginType { farmer, authority }
+
+/// Defines the phases for farmer login/registration.
+enum _FarmerLoginPhase {
+  initial, // User enters details to register/find account
+  otpVerification, // User enters OTP to verify
+}
+
+/// Data model for a registered farmer.
+class FarmerUser {
+  final String contactNumber;
+  final String aadharCardNumber;
+  final String name;
+
+  FarmerUser({
+    required this.contactNumber,
+    required this.aadharCardNumber,
+    required this.name,
+  });
+}
+
+/// Dummy data for registered farmers.
+final Map<String, FarmerUser> _registeredFarmers = <String, FarmerUser>{
+  '123456789012': FarmerUser(
+      contactNumber: '9876543210', aadharCardNumber: '123456789012', name: 'Ram'),
+  '234567890123': FarmerUser(
+      contactNumber: '9988776655', aadharCardNumber: '234567890123', name: 'Sita'),
+};
+
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  _LoginType _currentLoginType = _LoginType.farmer;
+  _FarmerLoginPhase _farmerLoginPhase = _FarmerLoginPhase.initial;
+
+  final TextEditingController _authorityUsernameController =
+      TextEditingController();
+  final TextEditingController _authorityPasswordController =
+      TextEditingController(); // FIX: Changed TextedingController to TextEditingController
+  final TextEditingController _farmerContactController =
+      TextEditingController();
+  final TextEditingController _farmerAadharController = TextEditingController();
+  final TextEditingController _farmerNameController = TextEditingController();
+  final TextEditingController _farmerOtpController = TextEditingController();
+
+  String _loginMessage = '';
+  String? _generatedOtp;
+  FarmerUser? _currentAttemptFarmer;
+
+  @override
+  void dispose() {
+    _authorityUsernameController.dispose();
+    _authorityPasswordController.dispose();
+    _farmerContactController.dispose();
+    _farmerAadharController.dispose();
+    _farmerNameController.dispose();
+    _farmerOtpController.dispose();
+    super.dispose();
+  }
+
+  void _handleAuthorityLogin(LanguageProvider languageProvider) {
+    if (_authorityUsernameController.text == 'authority' &&
+        _authorityPasswordController.text == 'admin') {
+      setState(() {
+        _loginMessage = languageProvider.getString('authority_login_success');
+      });
+    } else {
+      setState(() {
+        _loginMessage = languageProvider.getString('authority_login_failure');
+      });
+    }
+  }
+
+  void _handleFarmerProceed(LanguageProvider languageProvider) {
+    final String contact = _farmerContactController.text;
+    final String aadhar = _farmerAadharController.text;
+    final String name = _farmerNameController.text;
+
+    if (contact.isEmpty || aadhar.isEmpty || name.isEmpty) {
+      setState(() {
+        _loginMessage = languageProvider.getString('farmer_invalid_inputs');
+      });
+      return;
+    }
+
+    // Basic validation for contact and aadhar
+    if (contact.length < 10 || aadhar.length < 12) {
+      setState(() {
+        _loginMessage =
+            languageProvider.getString('farmer_invalid_contact_aadhar_format');
+      });
+      return;
+    }
+
+    FarmerUser? existingFarmer = _registeredFarmers[aadhar];
+
+    if (existingFarmer != null) {
+      // User exists
+      _currentAttemptFarmer = existingFarmer;
+      setState(() {
+        _generatedOtp = '123456'; // Simulate OTP generation
+        _farmerLoginPhase = _FarmerLoginPhase.otpVerification;
+        _loginMessage = languageProvider.getString('farmer_user_exists');
+      });
+    } else {
+      // New user, register them (simulate)
+      final FarmerUser newFarmer =
+          FarmerUser(contactNumber: contact, aadharCardNumber: aadhar, name: name);
+      _registeredFarmers[aadhar] = newFarmer;
+      _currentAttemptFarmer = newFarmer;
+      setState(() {
+        _generatedOtp = '123456'; // Simulate OTP generation
+        _farmerLoginPhase = _FarmerLoginPhase.otpVerification;
+        _loginMessage = languageProvider.getString('farmer_registration_success');
+      });
+    }
+    _farmerOtpController.clear(); // Clear OTP field for new attempt
+  }
+
+  void _handleFarmerVerifyOtp(LanguageProvider languageProvider) {
+    if (_farmerOtpController.text == _generatedOtp) {
+      setState(() {
+        _loginMessage = languageProvider.getString('farmer_otp_success');
+      });
+    } else {
+      setState(() {
+        _loginMessage = languageProvider.getString('farmer_otp_failure');
+      });
+    }
+  }
+
+  void _handleResendOtp(LanguageProvider languageProvider) { // Added languageProvider parameter
+    setState(() {
+      _generatedOtp = '123456'; // Regenerate OTP (simulate)
+      _loginMessage = languageProvider.getString('farmer_otp_sent', args: <String>[_currentAttemptFarmer!.contactNumber]);
+    });
+  }
+
+  void _resetFarmerLogin() {
+    setState(() {
+      _farmerLoginPhase = _FarmerLoginPhase.initial;
+      _loginMessage = '';
+      _generatedOtp = null;
+      _currentAttemptFarmer = null;
+      _farmerContactController.clear();
+      _farmerAadharController.clear();
+      _farmerNameController.clear();
+      _farmerOtpController.clear();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final LanguageProvider languageProvider =
+        Provider.of<LanguageProvider>(context);
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Text(
+            languageProvider.getString('login_page_welcome'),
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green[800],
+                ),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 20),
+          ToggleButtons(
+            isSelected: <bool>[
+              _currentLoginType == _LoginType.farmer,
+              _currentLoginType == _LoginType.authority,
+            ],
+            onPressed: (int index) {
+              setState(() {
+                _currentLoginType =
+                    index == 0 ? _LoginType.farmer : _LoginType.authority;
+                _loginMessage = ''; // Clear message on type change
+                _resetFarmerLogin(); // Reset farmer state if switching away
+              });
+            },
+            borderRadius: BorderRadius.circular(8.0),
+            borderWidth: 1,
+            borderColor: Colors.green[900],
+            selectedBorderColor: Colors.green[900],
+            fillColor: Colors.green[700],
+            selectedColor: Colors.white,
+            color: Colors.green[700],
+            textStyle: const TextStyle(fontSize: 16),
+            children: <Widget>[
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+                child: Text(languageProvider.getString('login_type_farmer')),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+                child: Text(languageProvider.getString('login_type_authority')),
+              ),
+            ],
+          ),
+          const SizedBox(height: 30),
+          if (_currentLoginType == _LoginType.authority)
+            _buildAuthorityLoginForm(languageProvider)
+          else
+            _buildFarmerLoginForm(languageProvider),
+          const SizedBox(height: 15),
+          Center(
+            child: Text(
+              _loginMessage,
+              style: TextStyle(
+                color: _loginMessage.contains(languageProvider.getString('success'))
+                    ? Colors.green
+                    : Colors.red,
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAuthorityLoginForm(LanguageProvider languageProvider) {
+    return Column(
+      children: <Widget>[
+        Text(
+          languageProvider.getString('login_type_authority'),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: Colors.green[700],
+              ),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 20),
+        TextField(
+          controller: _authorityUsernameController,
+          decoration: InputDecoration(
+            labelText: languageProvider.getString('login_username_hint'),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.0),
+            ),
+            prefixIcon: const Icon(Icons.person),
+          ),
+          keyboardType: TextInputType.emailAddress,
+        ),
+        const SizedBox(height: 20),
+        TextField(
+          controller: _authorityPasswordController,
+          obscureText: true,
+          decoration: InputDecoration(
+            labelText: languageProvider.getString('login_password_hint'),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.0),
+            ),
+            prefixIcon: const Icon(Icons.lock),
+          ),
+        ),
+        const SizedBox(height: 20),
+        ElevatedButton(
+          onPressed: () => _handleAuthorityLogin(languageProvider),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.green[700],
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 15),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8.0),
+            ),
+          ),
+          child: Text(
+            languageProvider.getString('login_button_text'),
+            style: const TextStyle(fontSize: 18),
+          ),
+        ),
+        const SizedBox(height: 10),
+        TextButton(
+          onPressed: () {
+            // Handle forgot password logic
+          },
+          child: Text(
+            languageProvider.getString('login_forgot_password'),
+            style: TextStyle(color: Colors.green[700]),
+          ),
+        ),
+        TextButton(
+          onPressed: () {
+            // Handle register now logic
+          },
+          child: Text(
+            languageProvider.getString('login_register_now'),
+            style: TextStyle(color: Colors.green[700]),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFarmerLoginForm(LanguageProvider languageProvider) {
+    return Column(
+      children: <Widget>[
+        Text(
+          languageProvider.getString('login_type_farmer'),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: Colors.green[700],
+              ),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 20),
+        if (_farmerLoginPhase == _FarmerLoginPhase.initial) ...<Widget>[
+          TextField(
+            controller: _farmerContactController,
+            decoration: InputDecoration(
+              labelText: languageProvider.getString('farmer_contact_hint'),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.0)),
+              prefixIcon: const Icon(Icons.phone),
+            ),
+            keyboardType: TextInputType.phone,
+          ),
+          const SizedBox(height: 20),
+          TextField(
+            controller: _farmerAadharController,
+            decoration: InputDecoration(
+              labelText: languageProvider.getString('farmer_aadhar_hint'),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.0)),
+              prefixIcon: const Icon(Icons.credit_card),
+            ),
+            keyboardType: TextInputType.number,
+            maxLength: 12,
+          ),
+          const SizedBox(height: 20),
+          TextField(
+            controller: _farmerNameController,
+            decoration: InputDecoration(
+              labelText: languageProvider.getString('farmer_name_hint'),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.0)),
+              prefixIcon: const Icon(Icons.person_outline),
+            ),
+            keyboardType: TextInputType.name,
+          ),
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: () => _handleFarmerProceed(languageProvider),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.green[700],
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 15),
+              shape:
+                  RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
+            ),
+            child: Text(
+              languageProvider.getString('farmer_proceed_button'),
+              style: const TextStyle(fontSize: 18),
+            ),
+          ),
+        ] else if (_farmerLoginPhase == _FarmerLoginPhase.otpVerification) ...<Widget>[
+          Text(
+            languageProvider.getString(
+              'farmer_otp_sent',
+              args: <String>[_currentAttemptFarmer!.contactNumber],
+            ),
+            style: Theme.of(context).textTheme.bodyLarge,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 20),
+          TextField(
+            controller: _farmerOtpController,
+            decoration: InputDecoration(
+              labelText: languageProvider.getString('farmer_enter_otp_hint'),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.0)),
+              prefixIcon: const Icon(Icons.vpn_key_outlined),
+            ),
+            keyboardType: TextInputType.number,
+            maxLength: 6,
+          ),
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: () => _handleFarmerVerifyOtp(languageProvider),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.green[700],
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 15),
+              shape:
+                  RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
+            ),
+            child: Text(
+              languageProvider.getString('farmer_verify_otp_button'),
+              style: const TextStyle(fontSize: 18),
+            ),
+          ),
+          const SizedBox(height: 10),
+          TextButton(
+            onPressed: () => _handleResendOtp(languageProvider), // Pass languageProvider
+            child: Text(
+              languageProvider.getString('farmer_resend_otp_button'),
+              style: TextStyle(color: Colors.green[700]),
+            ),
+          ),
+          TextButton(
+            onPressed: _resetFarmerLogin,
+            child: Text(
+              languageProvider.getString('farmer_go_back_button'),
+              style: TextStyle(color: Colors.green[700]),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class KrishiSaghiApp extends StatefulWidget {
+  const KrishiSaghiApp({super.key});
+
+  @override
+  State<KrishiSaghiApp> createState() => _KrishiSaghiAppState();
+}
+
+class _KrishiSaghiAppState extends State<KrishiSaghiApp> {
+  final List<IconData> _menuIcons = <IconData>[
+    Icons.home_outlined,
+    Icons.info_outline,
+    Icons.insights_outlined, // For Features (AI insights)
+    Icons.policy_outlined, // For Schemes
+    Icons.eco_outlined, // For Krishi Saghi (agriculture, eco)
+    Icons.contact_support_outlined, // For Contact
+    Icons.login_outlined, // For Login
+  ];
+
+  int selectedIndex = 0;
+
+  Widget _getPageContent(BuildContext context, int index) {
+    switch (index) {
+      case 0:
+        return const HomePage();
+      case 1:
+        return const AboutPage();
+      case 2:
+        return const FeaturesPage();
+      case 3:
+        return const SchemesPage();
+      case 4:
+        return const KrishiSaghiPage();
+      case 5:
+        return const ContactPage();
+      case 6: // New index for Login page
+        return const LoginPage();
+      default:
+        final LanguageProvider languageProvider =
+            Provider.of<LanguageProvider>(context);
+        return Center(child: Text(languageProvider.getString('page_not_found')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final LanguageProvider languageProvider =
+        Provider.of<LanguageProvider>(context);
+
+    final List<bool> isSelectedLanguage = <bool>[
+      languageProvider.currentLanguage == AppLanguage.english,
+      languageProvider.currentLanguage == AppLanguage.malayalam,
+    ];
+
+    return MaterialApp(
+      title: languageProvider.getString('app_title'),
+      theme: ThemeData(
+        primaryColor: Colors.green,
+        appBarTheme: AppBarTheme(backgroundColor: Colors.green[700]),
+        colorScheme: ColorScheme.fromSwatch(
+          primarySwatch: Colors.green,
+        ).copyWith(
+          secondary: Colors.amber, // Accent color
+        ),
+        useMaterial3: true,
+      ),
+      home: Scaffold(
+        appBar: AppBar(
+          title: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              const Icon(Icons.agriculture,
+                  color: Colors.white, size: 30), // Unique logo icon
+              const SizedBox(width: 8),
+              Text(
+                languageProvider.getString('app_title'),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+          actions: <Widget>[
+            Padding(
+              padding: const EdgeInsets.only(right: 8.0),
+              child: ToggleButtons(
+                isSelected: isSelectedLanguage,
+                onPressed: (int index) {
+                  languageProvider.setLanguage(
+                    index == 0 ? AppLanguage.english : AppLanguage.malayalam,
+                  );
+                },
+                borderRadius: BorderRadius.circular(8.0),
+                borderWidth: 1,
+                borderColor: Colors.green[900],
+                selectedBorderColor: Colors.white,
+                fillColor: Colors.green[900],
+                selectedColor: Colors.white,
+                color: Colors.white70,
+                textStyle: const TextStyle(fontSize: 16),
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                    child: Text(languageProvider.getString('english_button')),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                    child: Text(languageProvider.getString('malayalam_button')),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        body: _getPageContent(context, selectedIndex),
+        bottomNavigationBar: BottomNavigationBar(
+          items: _menuIcons.map<BottomNavigationBarItem>((IconData icon) {
+            return BottomNavigationBarItem(
+              icon: Icon(icon),
+              label: '', // Labels are empty as requested ("tools without names")
+            );
+          }).toList(),
+          currentIndex: selectedIndex,
+          selectedItemColor: Colors.green[700],
+          unselectedItemColor: Colors.grey[600],
+          showSelectedLabels: false, // Hide labels
+          showUnselectedLabels: false, // Hide labels
+          onTap: (int index) {
+            setState(() {
+              selectedIndex = index;
+            });
+          },
+        ),
+      ),
+    );
+  }
+}
